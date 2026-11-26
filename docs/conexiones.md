@@ -34,8 +34,8 @@ y repite la misma receta en la otra.
 | 12 | **Fotorresistencia (LDR)** | una pata | **3V3(OUT)** (36) | rojo |
 | 13 | | otra pata | **GP26** (31) | naranja |
 | 14 | **Resistencia 10 kΩ** | de **GP26** (31) | a **AGND** (33) | negro |
-| 15 | **Resistencia 100 Ω** | de **GP14** (19) | a la pata **+** del buzzer | azul |
-| 16 | **Buzzer pasivo** | pata **−** | GND (18) | negro |
+| 15 | **Buzzer activo** | pata **+** (la larga) | **GP14** (19), directo, sin resistencia | azul |
+| 16 | | pata **−** | GND (18) | negro |
 | 17 | **Resistencia 220 Ω** | de **GP16** (21) | al **ánodo** (pata larga) del LED | blanco |
 | 18 | **LED blanco** | **cátodo** (pata corta) | GND (23) | negro |
 | 19 | **Imán de neodimio** | — | pegado en el borde **izquierdo** de la carcasa | — |

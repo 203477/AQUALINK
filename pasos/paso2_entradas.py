@@ -11,6 +11,7 @@ import time
 
 BUTTONS = {"FEED": 2, "SEND": 3}
 LAMP = 16
+BUZZER_ACTIVE = True   # igual que en config.py; pon False si tu buzzer es pasivo
 
 pressed = []
 
@@ -40,9 +41,12 @@ while True:
     while pressed:
         name = pressed.pop(0)
         print("boton:", name)
-        buzzer.freq(880)
-        buzzer.duty_u16(20000)
-        time.sleep_ms(60)
+        if BUZZER_ACTIVE:
+            buzzer.duty_u16(65535)        # activo: encendido fijo, él pone el tono
+        else:
+            buzzer.freq(880)              # pasivo: la Pico marca la frecuencia
+            buzzer.duty_u16(20000)
+        time.sleep_ms(120)
         buzzer.duty_u16(0)
 
     luz = ldr.read_u16() * 100 // 65535

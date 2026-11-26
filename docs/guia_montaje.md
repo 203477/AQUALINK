@@ -91,6 +91,7 @@ Cablea el resto siguiendo **[conexiones.md](conexiones.md)**. Hazlo con el USB d
 | El Hall siempre dice `SI` | La salida está en corto a GND o el sensor está al revés. |
 | La luz sube al tapar el LDR (o el modo noche entra al revés) | En el `config.py` **de esa pecera** pon `LDR_INVERT = True`. Es por cómo quedó el divisor: si el LDR va a 3V3 y la resistencia a GND, se lee al revés que al contrario. Las dos peceras pueden quedar distintas. |
 | Un botón no responde | Revisa que una pata vaya al GPIO y la **opuesta** a GND. |
+| El buzzer no suena | Con un buzzer **activo**, quita la resistencia de 100 Ω y conecta GP14 directo a la pata **+**. Revisa también la polaridad. |
 | El buzzer suena siempre igual, o no para | Es un buzzer **activo**: pon `BUZZER_ACTIVE = True` en `config.py` (ya viene así). |
 
 ## Paso 3 — Wi-Fi
