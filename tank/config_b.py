@@ -15,7 +15,7 @@ TARGET_FPS = 20
 PIN_SDA = 4
 PIN_SCL = 5
 OLED_WIDTH = 128
-OLED_HEIGHT = 64          # pon 32 si tu OLED es de 128x32 (prueba de las 3 rayas en docs/guia_montaje.md)
+OLED_HEIGHT = 32          # pon 64 si tu OLED es de 128x64 (prueba de las 3 rayas en docs/guia_montaje.md)
 I2C_FREQ = 400_000
 
 # --- Botones (una pata al pin, la otra a GND) ---
