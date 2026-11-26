@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "author": "AQUALINK - Ana Nickole Cisneros Herrera, Leslie Yoselin Sanchez Flores",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-pi-pico-2w",
+      "id": "picoA",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-pi-pico-2w",
+      "id": "picoB",
+      "top": 0,
+      "left": 360,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t1",
+      "top": -60,
+      "left": 0,
+      "attrs": {
+        "text": "PLAN B: cable UART entre peceras (solo guia visual)",
+        "fontSize": "16"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t2",
+      "top": -30,
+      "left": 0,
+      "attrs": {
+        "text": "Pecera A",
+        "fontSize": "14"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t3",
+      "top": -30,
+      "left": 360,
+      "attrs": {
+        "text": "Pecera B",
+        "fontSize": "14"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t4",
+      "top": 330,
+      "left": 0,
+      "attrs": {
+        "text": "TX de una a RX de la otra (cruzado) + GND comun. En config.py: LINK_MODE = uart",
+        "fontSize": "11"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "picoA:GP0",
+      "picoB:GP1",
+      "orange",
+      []
+    ],
+    [
+      "picoA:GP1",
+      "picoB:GP0",
+      "blue",
+      []
+    ],
+    [
+      "picoA:GND.1",
+      "picoB:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

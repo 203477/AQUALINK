@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "author": "AQUALINK - Ana Nickole Cisneros Herrera, Leslie Yoselin Sanchez Flores",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-pi-pico-2w",
+      "id": "pico",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": -180,
+      "left": 300,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "thdr",
+      "top": -230,
+      "left": -180,
+      "attrs": {
+        "text": "PECERA B - Pico 2 W + OLED SSD1306 (I2C)",
+        "fontSize": "16"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "toled",
+      "top": -210,
+      "left": 300,
+      "attrs": {
+        "text": "OLED: VCC-3V3, GND-GND, SDA-GP4, SCL-GP5",
+        "fontSize": "11"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnFeed",
+      "top": -130,
+      "left": -270,
+      "attrs": {
+        "color": "green",
+        "key": "f"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tf",
+      "top": -122,
+      "left": -400,
+      "attrs": {
+        "text": "FEED  GP2  (largo = asustar)",
+        "fontSize": "11"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnSend",
+      "top": -60,
+      "left": -270,
+      "attrs": {
+        "color": "blue",
+        "key": "s"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "ts",
+      "top": -52,
+      "left": -400,
+      "attrs": {
+        "text": "SEND  GP3  (largo = datos)",
+        "fontSize": "11"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "hall",
+      "top": 300,
+      "left": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "thall",
+      "top": 262,
+      "left": 140,
+      "attrs": {
+        "text": "Sensor Hall en GP22 (aqui: switch = iman cerca)",
+        "fontSize": "11"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "thall2",
+      "top": 350,
+      "left": 140,
+      "attrs": {
+        "text": "Real A3144: VCC a VBUS (5V), GND, OUT a GP22",
+        "fontSize": "11"
+      }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": 120,
+      "left": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tldr",
+      "top": 95,
+      "left": 180,
+      "attrs": {
+        "text": "LDR a GP26/ADC0. Real: 3V3 - LDR - GP26 - 10k - GND",
+        "fontSize": "11"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz",
+      "top": -130,
+      "left": 330,
+      "attrs": {
+        "volume": "0.1"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rbz",
+      "top": -30,
+      "left": 170,
+      "attrs": {
+        "value": "100"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tbz",
+      "top": -160,
+      "left": 230,
+      "attrs": {
+        "text": "Buzzer PWM GP14 (100 ohm)",
+        "fontSize": "11"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "lamp",
+      "top": 190,
+      "left": -170,
+      "attrs": {
+        "color": "white"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rled",
+      "top": 230,
+      "left": -100,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tled",
+      "top": 170,
+      "left": -290,
+      "attrs": {
+        "text": "Lampara LED PWM GP16 (220 ohm)",
+        "fontSize": "11"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "oled:VCC",
+      "pico:3V3",
+      "red",
+      []
+    ],
+    [
+      "oled:GND",
+      "pico:GND.8",
+      "black",
+      []
+    ],
+    [
+      "oled:SDA",
+      "pico:GP4",
+      "green",
+      []
+    ],
+    [
+      "oled:SCL",
+      "pico:GP5",
+      "yellow",
+      []
+    ],
+    [
+      "btnFeed:1.r",
+      "pico:GP2",
+      "green",
+      []
+    ],
+    [
+      "btnFeed:2.r",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btnSend:1.r",
+      "pico:GP3",
+      "green",
+      []
+    ],
+    [
+      "btnSend:2.r",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "hall:2",
+      "pico:GP22",
+      "purple",
+      []
+    ],
+    [
+      "hall:1",
+      "pico:GND.6",
+      "black",
+      []
+    ],
+    [
+      "ldr:AO",
+      "pico:GP26",
+      "orange",
+      []
+    ],
+    [
+      "ldr:VCC",
+      "pico:3V3",
+      "red",
+      []
+    ],
+    [
+      "ldr:GND",
+      "pico:GND.7",
+      "black",
+      []
+    ],
+    [
+      "pico:GP14",
+      "rbz:1",
+      "cyan",
+      []
+    ],
+    [
+      "rbz:2",
+      "bz:2",
+      "cyan",
+      []
+    ],
+    [
+      "bz:1",
+      "pico:GND.4",
+      "black",
+      []
+    ],
+    [
+      "pico:GP16",
+      "rled:2",
+      "white",
+      []
+    ],
+    [
+      "rled:1",
+      "lamp:A",
+      "white",
+      []
+    ],
+    [
+      "lamp:C",
+      "pico:GND.3",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

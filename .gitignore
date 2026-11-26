@@ -1,0 +1,14 @@
+# Credenciales: NUNCA se suben
+secrets.py
+
+# Estado del pez guardado en la Pico
+fish.json
+
+# Python / editores
+__pycache__/
+*.pyc
+*.mpy
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
