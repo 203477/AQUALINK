@@ -31,7 +31,7 @@ Proyecto final de Laboratorio de Elementos Programables.
 |------|--------------|---------|
 | **GPIO / interrupciones** | Dos botones con pulsación corta y larga, y el sensor Hall. La interrupción solo guarda la hora del flanco; el bucle decide qué fue | `common/sensors.py` |
 | **ADC** | Fotorresistencia para el modo día/noche con histéresis; temperatura interna | `common/sensors.py` |
-| **PWM** | Lámpara de la pecera con transición suave y tonos del buzzer | `common/sensors.py` |
+| **PWM** | Lámpara de la pecera con transición suave y avisos del buzzer | `common/sensors.py` |
 | **I2C** | La pantalla OLED SSD1306, con driver propio sobre `FrameBuffer` | `common/ssd1306.py` |
 | **Wi-Fi / HTTP / sockets** | Modo STA, UDP para encontrarse, TCP para enviar el pez, dashboard y API | `common/link.py`, `common/web.py` |
 | Dual-core (extra) | En la pecera A, un núcleo dibuja y el otro atiende red y botones | `tank/main.py` |
@@ -46,12 +46,12 @@ Todo por duplicado: las dos peceras son iguales.
 | Material | Cantidad |
 |----------|----------|
 | Raspberry Pi Pico 2 W | 2 |
-| Pantalla OLED SSD1306 128×64 I2C | 2 |
+| Pantalla OLED SSD1306 128×32 I2C | 2 |
 | Botón de 6×6 mm | 4 (dos por pecera) |
 | Sensor Hall A3144 o módulo KY-003 (o un reed switch) | 2 |
 | Imán de neodimio pequeño | 2 |
 | Fotorresistencia (LDR) y resistencia de 10 kΩ | 2 de cada una |
-| Buzzer pasivo y resistencia de 100 Ω | 2 de cada uno |
+| Buzzer activo (va directo a GP14, sin resistencia) | 2 |
 | LED blanco y resistencia de 220 Ω | 2 de cada uno |
 | Mini protoboards, jumpers, cables USB y power banks | 2 juegos |
 
@@ -79,7 +79,7 @@ AQUALINK/
 │   ├── web.py               servidor HTTP
 │   ├── sensors.py           botones, sensor Hall, LDR, PWM y buzzer
 │   ├── ssd1306.py           driver de la pantalla OLED (I2C)
-│   ├── render_oled.py       dibujo de la pecera en 128×64
+│   ├── render_oled.py       dibujo de la pecera en 128×32 o 128×64
 │   └── secrets_template.py  plantilla de las credenciales Wi-Fi
 ├── tank/                    el programa de las peceras
 │   ├── main.py              el MISMO archivo corre en las dos
@@ -123,13 +123,13 @@ respuestas 200, 400 y 409 de la API.
 
 | Variable | Para qué sirve |
 |----------|----------------|
-| `OLED_HEIGHT = 32` | Si tu OLED es de 128×32 en vez de 128×64 |
+| `OLED_HEIGHT = 64` | Si tu OLED es de 128×64 (ya viene en 32, para 128×32) |
 | `I2C_FREQ` | Baja a `100_000` si la pantalla se ve con ruido |
 | `FISH_STYLE` | `"pixel"` (figuras) o `"ascii"` (caracteres) |
 | `LINK_MODE = "uart"` | Plan B: usar el cable entre GP0 y GP1 en lugar de Wi-Fi |
 | `USE_DUAL_CORE = False` | Si el programa se congela en la pecera A |
 | `LDR_INVERT = True` | Si el modo noche se activa al revés |
-| `BUZZER_ACTIVE = True` | Si tu buzzer es activo (tono fijo) en vez de pasivo |
+| `BUZZER_ACTIVE = False` | Si tu buzzer es pasivo (ya viene en `True`, para buzzer activo) |
 | `BUZZER_ON = False` | Silenciar |
 | `PEER_IP` (en `secrets.py`) | IP fija de la otra pecera, si no se encuentran solas |
 
@@ -138,7 +138,7 @@ respuestas 200, 400 y 409 de la API.
 | Síntoma | Qué revisar |
 |---------|-------------|
 | `No encuentro la OLED en el bus I2C` | Los 4 cables; SDA y SCL se confunden fácil. VCC va a **3V3**, no a VBUS |
-| La OLED enciende pero no se ve nada | Puede ser de 128×32: `OLED_HEIGHT = 32` |
+| La OLED enciende pero no se ve nada, o se ve cortada | Revisa que `OLED_HEIGHT` (32 o 64) coincida con tu pantalla |
 | No obtiene IP | Nombre y contraseña de la red; que sea de 2.4 GHz |
 | Tienen IP pero no se ven entre sí | Misma red, que no sea de invitados; escribe `PEER_IP` en `secrets.py` |
 | El dashboard no abre | Escribe `http://IP/`, no `https://`; celular en la misma red y sin VPN |
